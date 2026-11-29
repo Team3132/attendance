@@ -14,7 +14,7 @@ services:
     container_name: attendance
     image: ghcr.io/team3132/attendance:${TAG:-latest}
     ports:
-      - 1420:1420
+      - 127.0.0.1:1420:1420
     links:
       - postgres
     environment:
@@ -32,10 +32,10 @@ services:
       - GOOGLE_CALENDAR_ID
       - ADMIN_ROLE_ID
   metabase:
-    image: metabase/metabase
+    image: metabase/metabase:v0.60.2.6
     container_name: metabase
     ports:
-      - 3030:3000
+      - 127.0.0.1:3030:3000
     restart: unless-stopped
     depends_on:
       - postgres
