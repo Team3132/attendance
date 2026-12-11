@@ -162,7 +162,7 @@ jobs:
         if: ${{ matrix.mobile == 'android' }}
         with:
           distribution: 'temurin' # See 'Supported distributions' for available options
-          java-version: '21'
+          java-version: '21.0.13+9.0.LTS'
           cache: "gradle"
       - name: Setup Android Signing
         if: ${{ matrix.mobile == 'android' }}
